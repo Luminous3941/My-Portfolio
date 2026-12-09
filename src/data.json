@@ -1,0 +1,39 @@
+[
+
+    {
+        "image": "/img/Avatar.jpeg",
+        "title": "Project1",
+        "proLink": "#",
+        "description": "Lorem ipsum dolor sit, amet consectetur adipisicing elit."
+    },
+    {
+        "image": "/img/Avatar.jpeg",
+        "title": "Project2",
+        "proLink": "#",
+        "description": "gorem ipsum dolor sit, amet consectetur adipisicing elit."
+    },
+    {
+        "image": "/img/Avatar.jpeg",
+        "title": "Project3",
+        "proLink": "#",
+        "description": "3orem ipsum dolor sit, amet consectetur adipisicing elit."
+    },
+    {
+        "image": "/img/Avatar.jpeg",
+        "title": "Project4",
+        "proLink": "#",
+        "description": "4orem ipsum dolor sit, amet consectetur adipisicing elit."
+    },
+    {
+        "image": "/img/Avatar.jpeg",
+        "title": "Project5",
+        "proLink": "#",
+        "description": "5orem ipsum dolor sit, amet consectetur adipisicing elit."
+    },
+    {
+        "image": "/img/Avatar.jpeg",
+        "title": "Project6",
+        "proLink": "#",
+        "description": "6orem ipsum dolor sit, amet consectetur adipisicing elit."
+    }
+]
