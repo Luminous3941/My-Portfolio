@@ -1,39 +1,33 @@
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import Home from './components/Home';
 import Landing from './components/Landing'
-import Home from './components/Home'
 import About from './components/About'
-import Projects from './components/Projects'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import Projects from './components/Projects';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Skills from './components/Skills'
+import { MotionConfig } from 'framer-motion'
+import Contact from './components/Contact';
 
-function Portfolio() {
-  const { pathname } = useLocation()
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-    if (pathname !== '/') document.getElementById('main-content').focus()
-  }, [pathname])
-
+const App = () => {
   return (
-    <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Landing />
-      <main id="main-content" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/skills" element={<About skillsOnly />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/contact-me" element={<Contact />} />
-          <Route path="*" element={<section className="container page"><h1>Page not found</h1><p>The portfolio navigation can take you back to my work.</p></section>} />
-        </Routes>
-      </main>
-      <Footer />
-    </>
+  <MotionConfig reducedMotion="user">
+  <Router>
+    <div className='min-h-screen bg-[#1f242d]'>
+
+    <Landing/>
+    <Routes>
+      <Route path='/' element={<Home/>}></Route>
+      <Route path='/about' element={<About/>} ></Route>
+      <Route path='/skills' element={<Skills/>} />
+      <Route path='/projects' element={<Projects/>}> </Route>
+      <Route path='/contact-me' element={<Contact/>} ></Route>
+    </Routes>
+
+    </div>
+  </Router>
+  </MotionConfig>
+
   )
 }
 
-export default function App() {
-  return <BrowserRouter><Portfolio /></BrowserRouter>
-}
+export default App
