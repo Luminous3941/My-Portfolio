@@ -1,5 +1,13 @@
 [
   {
+    "id": "luminous-bakery",
+    "graphic": "React + Tailwind",
+    "title": "Luminous Bakery",
+    "proLink": "https://github.com/Luminous3941/Lumnous-Bakery",
+    "demoLink": "https://luminous-bakery.vercel.app/",
+    "description": "A responsive bakery storefront with a filterable product catalog, a persistent shopping cart, and demo checkout. Product photos are optimized and lazy-loaded."
+  },
+  {
     "id": "portfolio",
     "graphic": "React",
     "title": "Personal Portfolio",

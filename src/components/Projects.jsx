@@ -55,14 +55,26 @@ const Projects = () => {
             )}
             <h2 className="mb-4 font-semibold text-lg">{project.title}</h2>
             <p className="text-sm mb-5">{project.description}</p>
-            {project.proLink && <a
-              className="py-3 px-7 bg-[#0ef] rounded-[40px] font-semibold text-sm text-[#1f242d] tracking-[1px] no-underline hover:bg-[#1f242d] hover:text-[#0ef] hover:shadow-none hover:border-[#0ef] hover:border transition ease-in duration-300"
-              href={project.proLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View source
-            </a>}
+            <div className="mt-auto flex flex-wrap justify-center gap-2">
+              {project.demoLink && <a
+                className="py-3 px-7 bg-[#0ef] rounded-[40px] font-semibold text-sm text-[#1f242d] tracking-[1px] hover:bg-white transition-colors duration-300"
+                href={project.demoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Live demo for ${project.title}`}
+              >
+                Live demo
+              </a>}
+              {project.proLink && <a
+                className="py-3 px-7 bg-[#0ef] rounded-[40px] font-semibold text-sm text-[#1f242d] tracking-[1px] no-underline hover:bg-[#1f242d] hover:text-[#0ef] hover:shadow-none hover:border-[#0ef] hover:border transition ease-in duration-300"
+                aria-label={`View source for ${project.title}`}
+                href={project.proLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View source
+              </a>}
+            </div>
           </motion.div>
         ))}
       </motion.div>
