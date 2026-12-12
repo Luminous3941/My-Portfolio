@@ -1,39 +1,38 @@
 [
-
-    {
-        "image": "/img/Avatar.jpeg",
-        "title": "Project1",
-        "proLink": "#",
-        "description": "Lorem ipsum dolor sit, amet consectetur adipisicing elit."
-    },
-    {
-        "image": "/img/Avatar.jpeg",
-        "title": "Project2",
-        "proLink": "#",
-        "description": "gorem ipsum dolor sit, amet consectetur adipisicing elit."
-    },
-    {
-        "image": "/img/Avatar.jpeg",
-        "title": "Project3",
-        "proLink": "#",
-        "description": "3orem ipsum dolor sit, amet consectetur adipisicing elit."
-    },
-    {
-        "image": "/img/Avatar.jpeg",
-        "title": "Project4",
-        "proLink": "#",
-        "description": "4orem ipsum dolor sit, amet consectetur adipisicing elit."
-    },
-    {
-        "image": "/img/Avatar.jpeg",
-        "title": "Project5",
-        "proLink": "#",
-        "description": "5orem ipsum dolor sit, amet consectetur adipisicing elit."
-    },
-    {
-        "image": "/img/Avatar.jpeg",
-        "title": "Project6",
-        "proLink": "#",
-        "description": "6orem ipsum dolor sit, amet consectetur adipisicing elit."
-    }
+  {
+    "id": "uniben-solar",
+    "category": "Power distribution",
+    "visual": "solar",
+    "metric": "300 kW",
+    "title": "University of Benin solar distribution",
+    "description": "Worked on distributing solar power across the Faculty of Engineering using existing feeders. The design used contactor-controlled distribution boards to select grid or solar supply at each building.",
+    "tools": ["Solar PV", "Distribution boards", "Contactor controls"]
+  },
+  {
+    "id": "telecom-ats",
+    "category": "Electrical automation",
+    "visual": "ats",
+    "metric": "ATS",
+    "title": "Automatic transfer switches for telecom sites",
+    "description": "Worked on transfer-switch panels for telecom masts and helped train IHS field service engineers to identify faults, troubleshoot controls and maintain the panels.",
+    "tools": ["Control panels", "Fault diagnosis", "Field training"]
+  },
+  {
+    "id": "tanke-charging",
+    "category": "Renewable energy",
+    "visual": "solar",
+    "metric": "40 kW",
+    "title": "Tanke battery charging station",
+    "description": "Worked on a solar charging station in Tanke, Ilorin, designed to charge portable batteries rented to students and shops.",
+    "tools": ["Solar PV", "Battery charging"]
+  },
+  {
+    "id": "crimbatt",
+    "category": "Frontend development",
+    "visual": "web",
+    "metric": "React",
+    "title": "CrimBatt web app prototype",
+    "description": "Built a prototype with signup, camera capture, login and a dashboard for browsing daily, weekly and monthly energy rental plans.",
+    "tools": ["React", "Tailwind CSS", "Camera API"]
+  }
 ]

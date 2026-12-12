@@ -1,69 +1,47 @@
-import React from "react";
-import data from "../data.json";
-import Footer from "./Footer";
-import { motion } from "framer-motion";
+import PropTypes from 'prop-types'
+import { Link } from 'react-router-dom'
+import projects from '../data.json'
 
-const Projects = () => {
-  // Framer Motion Variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 1, // Stagger the appearance of child elements
-        delayChildren: 0.5,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.5 } },
-    hover: { scale: 1.05, transition: { duration: 0.3 } },
-  };
-
+function ProjectCard({ project }) {
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-      className="min-h-screen px-[10%] pt-20 pb-5 bg-[#1f242d] text-white"
-    >
-      <p className="text-[32px] font-bold mb-8 text-center">
-        My <span className="text-[#0ef]">Projects</span>
-      </p>
-      <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-        variants={containerVariants}
-      >
-        {data.map((project, index) => (
-          <motion.div
-            key={index}
-            className="border border-[#0ef] rounded-3xl p-6 flex flex-col items-center text-center bg-[#20252d] shadow-lg shadow-[#0ef] hover:shadow-none transition-transform duration-300"
-            variants={cardVariants}
-            whileHover="hover"
-          >
-            <img
-              className="rounded-xl mb-4 w-full h-48 object-cover"
-              src={project.image}
-              alt={project.title}
-            />
-            <p className="mb-4 font-semibold text-lg">{project.title}</p>
-            <p className="text-sm mb-5">{project.description}</p>
-            <a
-              className="py-3 px-7 bg-[#0ef] rounded-[40px] font-semibold text-sm text-[#1f242d] tracking-[1px] no-underline hover:bg-[#1f242d] hover:text-[#0ef] hover:shadow-none hover:border-[#0ef] hover:border transition ease-in duration-300"
-              href={project.proLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Review Project
-            </a>
-          </motion.div>
-        ))}
-      </motion.div>
-      <Footer />
-    </motion.div>
-  );
-};
+    <article className="project-card">
+      <div className={`project-art ${project.visual}`} aria-hidden="true"><span>{project.metric}</span></div>
+      <div className="project-body">
+        <p className="eyebrow">{project.category}</p>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <ul className="tags" aria-label="Technologies and skills">
+          {project.tools.map(tool => <li key={tool}>{tool}</li>)}
+        </ul>
+      </div>
+    </article>
+  )
+}
 
-export default Projects;
+export default function Projects({ featured = false }) {
+  const Heading = featured ? 'h2' : 'h1'
+  return (
+    <section className={`container ${featured ? 'featured' : 'page'}`} aria-labelledby="projects-title">
+      <div className="section-heading">
+        <Heading id="projects-title">{featured ? 'Selected work' : 'Projects'}</Heading>
+        {featured && <Link className="text-link" to="/projects">All projects</Link>}
+      </div>
+      <div className="project-grid">
+        {(featured ? projects.slice(0, 2) : projects).map(project => <ProjectCard key={project.id} project={project} />)}
+      </div>
+    </section>
+  )
+}
+
+ProjectCard.propTypes = {
+  project: PropTypes.shape({
+    visual: PropTypes.string.isRequired,
+    metric: PropTypes.string.isRequired,
+    category: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+    tools: PropTypes.arrayOf(PropTypes.string).isRequired,
+  }).isRequired,
+}
+
+Projects.propTypes = { featured: PropTypes.bool }

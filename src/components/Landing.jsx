@@ -1,34 +1,39 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import {NavLink} from "react-router-dom"
-import './landing.css'
+import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 
-const Landing = () => {
+const links = [
+  ['/', 'Home'],
+  ['/about', 'About'],
+  ['/skills', 'Skills'],
+  ['/projects', 'Projects'],
+  ['/contact-me', 'Contact'],
+]
+
+function Navigation() {
+  const [open, setOpen] = useState(false)
   return (
-    <div >
-      <header className='fixed top-0 left-0 w-full py-3 px-[10%] flex bg-[#1f242d] opacity-90 justify-between items-center z-50'>
-        <div className='text-white text-[25px] font-semibold cursor-default'>
-            <motion.p
-            initial={{ x: "-100px", opacity: 0,}}
-            animate={{ x: 0, opacity: 1,}}      
-            transition={{ duration: 2, ease: "easeIn" }} 
-            className='no-underline logo' href="#">Portfolio</motion.p>
-        </div>
-        <motion.div 
-        initial={{ y: 0, opacity: 0,}}
-        animate={{ y: 0, opacity: 1, }}      
-        transition={{ duration: 2, ease: "easeIn" }}
-        className='text-[18px] font-medium ml-9 text-white w-1/2 flex justify-between '>
-            <NavLink to='/' className={({ isActive }) => (isActive ? "nav-link active-link" : "nav-link")} href="#">Home</NavLink>
-            <NavLink to='/about' className={({ isActive }) => (isActive ? "nav-link active-link" : "nav-link")} href="#">About</NavLink>
-            <a className='nav-link hover:text-[#0ef] active:text-[#0ef] transition ease-in duration-300 ' href="#">Skills</a>
-            <NavLink to='/projects' className={({ isActive }) => (isActive ? "nav-link active-link" : "nav-link")} href="#">Projects</NavLink>
-            <NavLink to='/contact-me' className={({ isActive }) => (isActive ? "nav-link active-link" : "nav-link")} href="#">Contact</NavLink>  
-        </motion.div>
-      </header>
-      
-    </div>
+    <header className="site-header">
+      <div className="container header-inner" onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          document.getElementById('menu-toggle').focus()
+          setOpen(false)
+        }
+      }}>
+        <Link className="brand" to="/" onClick={() => setOpen(false)}>
+          <span aria-hidden="true">AL</span> Abubakr Lawal
+        </Link>
+        <button id="menu-toggle" className="menu-toggle" type="button" aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+          {open ? 'Close' : 'Menu'}
+        </button>
+        <nav id="navigation" aria-label="Main navigation" data-open={open}>
+          {links.map(([path, label]) => <NavLink key={path} to={path} end onClick={() => setOpen(false)}>{label}</NavLink>)}
+        </nav>
+      </div>
+    </header>
   )
 }
 
-export default Landing
+export default function Landing() {
+  const { pathname } = useLocation()
+  return <Navigation key={pathname} />
+}

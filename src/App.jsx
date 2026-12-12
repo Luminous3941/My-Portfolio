@@ -1,35 +1,39 @@
-import React from 'react'
-import Home from './components/Home';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import Landing from './components/Landing'
+import Home from './components/Home'
 import About from './components/About'
-import Projects from './components/Projects';
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Contact from './components/Contact';
+import Projects from './components/Projects'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 
+function Portfolio() {
+  const { pathname } = useLocation()
 
-const App = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    if (pathname !== '/') document.getElementById('main-content').focus()
+  }, [pathname])
+
   return (
-  <Router >
-    <div className='bg-[#1f242d]'>
-
-    <Landing/>
-    <Routes>
-      <Route path='/' element={<Home/>}></Route>
-      <Route path='/about' element={<About/>} ></Route>
-      <Route path='/projects' element={<Projects/>}> </Route>
-      <Route path='/contact-me' element={<Contact/>} ></Route>
-    </Routes>
-    
-    </div>
-  </Router>
-
-    // <div className='bg-[#1f242d]'>
-    //   <Landing/>
-    //   <Home/>
-    //   <About/>
-    // </div>
-  
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Landing />
+      <main id="main-content" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/skills" element={<About skillsOnly />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact-me" element={<Contact />} />
+          <Route path="*" element={<section className="container page"><h1>Page not found</h1><p>The portfolio navigation can take you back to my work.</p></section>} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
   )
 }
 
-export default App
+export default function App() {
+  return <BrowserRouter><Portfolio /></BrowserRouter>
+}
