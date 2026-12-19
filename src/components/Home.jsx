@@ -1,4 +1,3 @@
-import React from 'react'
 import './landing.css'
 import { motion } from 'framer-motion'
 
@@ -7,64 +6,61 @@ const Home = () => {
     const link=
     document.createElement("a");
     link.href="/resume.pdf";
-    link.download="LawalAbubakr_CV";
+    link.download="Abubakr-Lawal-CV.pdf";
     link.click();
   }
   return (
     <div>
-      <section className=' relative w-full h-screen flex justify-between items-center px-[10%] pt-20 text-white'>
-        <div className='max-w-[600px]'>
+      <section className=' relative w-full min-h-screen flex flex-col lg:flex-row lg:justify-between items-center justify-center gap-8 px-[6%] lg:px-[10%] pt-28 pb-10 lg:pt-20 lg:pb-0 text-white'>
+        <div className='w-full max-w-[600px] lg:min-w-0'>
             <div>
-                <motion.h3 
+                <motion.h3
                 initial={{ y: "-100px", opacity: 0,}}
-                animate={{ y: 0, opacity: 1, }}      
+                animate={{ y: 0, opacity: 1, }}
                 transition={{ duration: 2, ease: "easeIn" }}
-                className='font-bold text-[32px]'>Hello, It's Me</motion.h3>
+                className='font-bold text-2xl sm:text-[32px]'>Hello, It&apos;s Me</motion.h3>
                 <motion.h1
                 initial={{ x: '-100px', opacity: 0,}}
-                animate={{ x: 0, opacity: 1, }}      
+                animate={{ x: 0, opacity: 1, }}
                 transition={{ duration: 2, ease: "easeIn" }}
-                className='font-bold text-[56px] my-1'>Abubakr Lawal</motion.h1>
+                className='font-bold text-[clamp(2.25rem,5vw,3.5rem)] my-1'>Abubakr Lawal</motion.h1>
                 <motion.h3
                 initial={{ y: "100px", opacity: 0,}}
-                animate={{ y: 0, opacity: 1, }}      
+                animate={{ y: 0, opacity: 1, }}
                 transition={{ duration: 2, ease: "easeIn" }}
-                className='font-bold text-[32px] mb-7'>And I'm a 
-                    <span className='text-[#0ef]'> FrontEnd Developer</span>
+                className='font-bold text-2xl sm:text-[32px] mb-7'>And I&apos;m a
+                    <span className='text-[#0ef]'> Frontend Developer</span>
                 </motion.h3>
                 <motion.p
                 initial={{ x: "100px", opacity: 0,}}
-                animate={{ x: 0, opacity: 1, }}      
+                animate={{ x: 0, opacity: 1, }}
                 transition={{ duration: 2, ease: "easeIn" }}
-                className='text-[16px]'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit dolore consequuntur dicta sit eos hic atque laudantium incidunt ad assumenda alias, aut, totam, dolor quasi corrupti! Reprehenderit velit sint minima.</motion.p>
+                className='text-[16px]'>I build interfaces with React and Tailwind CSS. I’m also learning cloud computing through hands-on practice with Linux, networking, and Bash.</motion.p>
             </div>
             <div>
-                <motion.div 
+                <motion.div
                 initial={{ x: "100px", opacity: 0,}}
-                animate={{ x: 0, opacity: 1, }}      
+                animate={{ x: 0, opacity: 1, }}
                 transition={{ duration: 2, ease: "easeIn" }}>
-                    <a className='social-link hover:shadow-lg hover:shadow-[#0ef] hover:bg-[#0ef] hover:text-[#1f242d]' href="#"><i class='bx bxl-github'></i></a>
-                    <a className='social-link hover:shadow-lg hover:shadow-[#0ef] hover:bg-[#0ef] hover:text-[#1f242d]' href="#"><i class='bx bxl-linkedin' ></i></a>
-                    <a className='social-link hover:shadow-lg hover:shadow-[#0ef] hover:bg-[#0ef] hover:text-[#1f242d]' href="#"><i class='bx bxl-twitter'></i></a>
-                    <a className='social-link hover:shadow-lg hover:shadow-[#0ef] hover:bg-[#0ef] hover:text-[#1f242d]' href="#"><i class='bx bxl-facebook'></i></a>
-                    <a className='social-link hover:shadow-lg hover:shadow-[#0ef] hover:bg-[#0ef] hover:text-[#1f242d]' href="#"><i class='bx bxl-instagram-alt' ></i></a>
+                    <a className='social-link hover:shadow-lg hover:shadow-[#0ef] hover:bg-[#0ef] hover:text-[#1f242d]' href="https://github.com/Luminous3941" aria-label="GitHub"><i className='bx bxl-github' aria-hidden="true"></i></a>
+                    <a className='social-link hover:shadow-lg hover:shadow-[#0ef] hover:bg-[#0ef] hover:text-[#1f242d]' href="https://www.x.com/abubakrlawal" aria-label="X"><i className='bx bxl-twitter' aria-hidden="true"></i></a>
                 </motion.div>
                 <div>
-                    <motion.button 
+                    <motion.button
                     initial={{ y: "100px", opacity: 0,}}
-                    animate={{ y: 0, opacity: 1, }}      
+                    animate={{ y: 0, opacity: 1, }}
                     transition={{ duration: 2, ease: "easeIn" }}
                     className='py-3 px-7 bg-[#0ef] rounded-[40px] font-semibold transition ease-in duration-300 shadow-md shadow-[#0ef] text-sm text-[#1f242d] tracking-[1px] no-underline' onClick={cV} >Download CV</motion.button>
                 </div>
             </div>
         </div>
-        <div className='max-w-md '>
-            <motion.img 
+        <div className='w-full max-w-[18rem] sm:max-w-sm lg:max-w-md lg:basis-[42%] lg:shrink-0'>
+            <motion.img
             initial={{ scale: 0, opacity: 0,}}
-            animate={{ scale: 1, opacity: 1, }}      
+            animate={{ scale: 1, opacity: 1, }}
             transition={{ duration: 2, ease: "easeIn" }}
             className='rounded-full border border-[#0ef] '
-            src="/img/Avatar.jpeg" alt="My-Image" />
+            src="/img/Avatar.jpeg" alt="Illustrated portrait of Abubakr Lawal" width="646" height="632" />
         </div>
       </section>
     </div>

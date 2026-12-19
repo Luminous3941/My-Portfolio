@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import emailjs from "emailjs-com";
 import Footer from "./Footer";
 import { motion } from "framer-motion";
@@ -12,7 +12,7 @@ const Contact = () => {
     message: "",
   });
 
-  const [isSent, setIsSent] = useState(false);
+  const [status, setStatus] = useState("idle");
 
   const handleChange = (e) => {
     setFormData({
@@ -23,6 +23,9 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (status === "sending") return;
+    setStatus("sending");
 
     emailjs
       .send(
@@ -38,9 +41,8 @@ const Contact = () => {
         "bChhXrA-98eBmns_H" // Replace with your public key
       )
       .then(
-        (response) => {
-          console.log("SUCCESS!", response.status, response.text);
-          setIsSent(true);
+        () => {
+          setStatus("sent");
           setFormData({
             fullName: "",
             email: "",
@@ -49,8 +51,8 @@ const Contact = () => {
             message: "",
           });
         },
-        (error) => {
-          console.error("FAILED...", error);
+        () => {
+          setStatus("failed");
         }
       );
   };
@@ -75,24 +77,24 @@ const Contact = () => {
 
   return (
     <motion.div
-      className="flex w-full h-screen flex-col space-y-5 items-center px-[10%] pt-20 text-white"
+      className="flex w-full min-h-screen flex-col space-y-5 items-center px-[10%] pt-20 text-white"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
-      <p className="text-[32px] font-bold">
+      <h1 className="text-[32px] font-bold">
         Contact <span className="text-[#0ef]">Me</span>
-      </p>
+      </h1>
       <form
         onSubmit={handleSubmit}
-        className="w-full flex justify-between mb-7"
+        className="w-full grid gap-4 md:grid-cols-2 md:gap-[4%] mb-7"
       >
-        <div className="grid space-y-4 w-[48%]">
-          {["fullName", "email", "phoneNumber", "subject"].map((field, idx) => (
+        <div className="grid gap-4 min-w-0">
+          {["fullName", "email", "phoneNumber", "subject"].map((field) => (
             <motion.input
               key={field}
               className="h-10 bg-inherit border border-[#0ef] rounded-lg p-3"
-              type={field === "email" ? "email" : "text"}
+              type={{ email: "email", phoneNumber: "tel" }[field] ?? "text"}
               name={field}
               placeholder={
                 field === "fullName"
@@ -101,6 +103,7 @@ const Contact = () => {
                   ? "Phone Number"
                   : field.charAt(0).toUpperCase() + field.slice(1)
               }
+              aria-label={{ fullName: "Full name", email: "Email", phoneNumber: "Phone number", subject: "Subject" }[field]}
               onChange={handleChange}
               value={formData[field]}
               variants={inputVariants}
@@ -110,10 +113,11 @@ const Contact = () => {
             />
           ))}
         </div>
-        <div className="grid w-[48%]">
+        <div className="grid min-w-0">
           <motion.textarea
             className="h-[136px] bg-inherit border border-[#0ef] rounded-lg p-3"
             name="message"
+            aria-label="Your message"
             placeholder="Your Message"
             onChange={handleChange}
             value={formData.message}
@@ -124,12 +128,17 @@ const Contact = () => {
           />
           <motion.button
             type="submit"
-            className="py-3 px-7 mt-2 w-3/4 truncate text-center h-10 mx-auto transform bg-[#0ef] rounded-[40px] font-semibold transition ease-in duration-300 text-sm text-[#1f242d] tracking-[1px] no-underline hover:bg-[#1f242d] hover:text-[#0ef] hover:shadow-none hover:border-[#0ef] hover:border"
+            disabled={status === "sending"}
+            className="py-3 px-7 mt-2 max-w-full disabled:opacity-60 text-center min-h-10 mx-auto transform bg-[#0ef] rounded-[40px] font-semibold transition ease-in duration-300 text-sm text-[#1f242d] tracking-[1px] no-underline hover:bg-[#1f242d] hover:text-[#0ef] hover:shadow-none hover:border-[#0ef] hover:border"
             variants={buttonVariants}
             whileHover="hover"
           >
-            {isSent ? "Message Sent!" : "Send Message"}
+            {status === "sending" ? "Sending…" : "Send Message"}
           </motion.button>
+          <div role="status" className="text-center text-sm mt-2">
+            {status === "sent" && "Message sent!"}
+            {status === "failed" && "Message could not be sent. Please try again."}
+          </div>
         </div>
       </form>
       <Footer />
